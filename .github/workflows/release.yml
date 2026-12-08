@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: ["16"]
+        node-version: ["22"]
         python-version: ["3.12"]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
 
@@ -100,7 +100,7 @@ jobs:
     if: github.event_name == 'pull_request'
     strategy:
       matrix:
-        node-version: ["16"]
+        node-version: ["22"]
         python-version: ["3.12"]
     steps:
       - name: Checkout code
