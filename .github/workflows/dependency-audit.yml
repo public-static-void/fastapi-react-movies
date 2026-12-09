@@ -1,0 +1,62 @@
+name: Audit Dependencies
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: npm audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend/movies_frontend
+    strategy:
+      matrix:
+        node-version: ["22"]
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Audit the full dependency tree
+        run: npm audit --audit-level=moderate
+
+  pip-audit:
+    name: pip audit
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend/movies_backend
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install audit and lock tooling
+        run: |
+          python -m pip install --upgrade pip
+          pip install "pip-audit==2.10.1" "poetry==2.2.1"
+      - name: Audit the runtime requirements
+        run: pip-audit -r requirements.txt
+      - name: Audit the dev requirements
+        run: pip-audit -r requirements-dev.txt
+      - name: Check the lock matches the project metadata
+        run: poetry check --lock
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Check the lock and the exported pins agree
+        run: pytest tests/test_dependency_invariants.py

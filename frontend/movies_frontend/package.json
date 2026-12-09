@@ -36,8 +36,6 @@
   "devDependencies": {
     "@adso-ts/badges": "^1.1.4",
     "@eslint/js": "^9.39.2",
-    "@ryansonshine/commitizen": "^4.2.8",
-    "@ryansonshine/cz-conventional-changelog": "^3.3.4",
     "@tailwindcss/postcss": "^4.1.18",
     "@tailwindcss/vite": "^4.1.18",
     "@testing-library/dom": "^10.4.1",
@@ -46,9 +44,11 @@
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^25.0.8",
     "@types/react": "^19.2.8",
-"@vitest/coverage-v8": "4.1.12",
+    "@vitest/coverage-v8": "4.1.12",
     "autoprefixer": "^10.4.23",
+    "commitizen": "^6.0.0",
     "coverage-badges-cli": "^2.2.0",
+    "cz-conventional-changelog": "^6.1.1",
     "eslint": "^9.39.2",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.0.1",
@@ -87,7 +87,7 @@
   },
   "config": {
     "commitizen": {
-      "path": "./node_modules/@ryansonshine/cz-conventional-changelog"
+      "path": "./node_modules/cz-conventional-changelog"
     }
   }
 }
