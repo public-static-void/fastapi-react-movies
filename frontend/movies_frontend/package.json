@@ -58,7 +58,7 @@
     "jsdom": "^27.4.0",
     "lint-staged": "^16.2.7",
     "msw": "^2.12.7",
-    "npm-check-updates": "^19.3.1",
+    "npm-check-updates": "^23.1.1",
     "postcss": "^8.5.25",
     "postcss-styled-syntax": "^0.7.1",
     "prettier": "^3.7.4",
